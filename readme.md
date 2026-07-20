@@ -3,7 +3,7 @@
 A minimalist, high-performance web workspace featuring document formatting and conversion tools. Designed with a strict focus on user privacy and local-first execution.
 
 ## 🚀 Live Demo
-**[View the Live Workspace Here](https://aadamiqbal111.github.io/)** *(Note: Ensure this matches your exact GitHub Pages URL)*
+**[View the Live Workspace Here](https://aadamiqbal.github.io/DailyTools/)** *(Note: Ensure this matches your exact GitHub Pages URL)*
 
 ---
 
@@ -12,22 +12,22 @@ Most free online document converters operate on a predatory model: you upload yo
 
 This workspace is engineered with a strict **Zero-Trust, Local-First Architecture**. Whether you are formatting AI-generated markdown or compiling images into a PDF, all processing happens directly inside your web browser[cite: 15]. 
 
-*   **No server uploads**[cite: 15].
-*   **No backend databases**[cite: 15].
-*   **No hidden API calls**[cite: 15].
+*   **No server uploads**.
+*   **No backend databases**.
+*   **No hidden API calls**.
 
-Because your files never leave your device, this tool isn't just faster than cloud-based alternatives—it offers absolute, uncompromising data security[cite: 15].
+Because your files never leave your device, this tool isn't just faster than cloud-based alternatives—it offers absolute, uncompromising data security.
 
 ---
 
 ## 🛠️ Included Tools
 
 ### 1. AI Output Formatter
-*   **Purpose:** A secure way to compile LaTeX/Markdown notes and format assignments swiftly without compromising your workflow or privacy[cite: 15].
+*   **Purpose:** A secure way to compile LaTeX/Markdown notes and format assignments swiftly without compromising your workflow or privacy.
 *   **Features:** Live preview rendering, Markdown parsing, LaTeX mathematical formula support, and customizable PDF typography controls (fonts, line spacing, margins).
 
 ### 2. Img2PDF Converter
-*   **Purpose:** Convert image documents directly in your browser[cite: 15].
+*   **Purpose:** Convert image documents directly in your browser.
 *   **Features:** Drag-and-drop reordering, image rotation, customizable page sizing (A4, Letter, Tabloid), and adjustable image quality settings for optimized file sizes.
 
 ---
@@ -49,4 +49,4 @@ Since this project is completely serverless, you do not need any package manager
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/aadamiqbal111/your-repo-name.git](https://github.com/aadamiqbal111/your-repo-name.git)
+   git clone [https://github.com/AadamIqbal/DailyTools.git](https://github.com/AadamIqbal/DailyTools.git)
