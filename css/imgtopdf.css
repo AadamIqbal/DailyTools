@@ -1,0 +1,460 @@
+/* ==========================================
+           1. DESIGN SYSTEM & THEME
+           ========================================== */
+:root {
+    /* Colors: Core Palette */
+    --bg-body: #f8f9fa;
+    --bg-panel: #ffffff;
+    --text-main: #334155;
+    --text-heading: #0f172a;
+    --text-muted: #64748b;
+
+    /* Colors: Borders & States */
+    --border-color: #e2e8f0;
+    --border-focus: #cbd5e1;
+    --border-active: #94a3b8;
+    --color-danger: #ef4444;
+    --color-danger-hover: #fee2e2;
+
+    /* Colors: Buttons */
+    --btn-primary-bg: #0f172a;
+    --btn-primary-text: #ffffff;
+    --btn-primary-hover: #334155;
+    --btn-secondary-bg: transparent;
+    --btn-secondary-text: #475569;
+    --btn-secondary-hover: #f1f5f9;
+
+    /* Structure & Physics */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.12);
+    --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.15);
+    --transition-snappy: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+           2. RESET & BASE
+           ========================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+/* ==========================================
+           3. TYPOGRAPHY & BUTTONS
+           ========================================== */
+button {
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text-heading);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    padding: 10px 20px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--btn-secondary-hover);
+    border-color: var(--border-active);
+    color: var(--text-heading);
+}
+
+.btn-icon {
+    background: var(--bg-body);
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.btn-icon:hover {
+    background: var(--btn-secondary-hover);
+    color: var(--text-heading);
+}
+
+.btn-icon.danger:hover {
+    background: var(--color-danger-hover);
+    color: var(--color-danger);
+    border-color: #fca5a5;
+}
+
+/* ==========================================
+           4. LAYOUT COMPONENTS
+           ========================================== */
+header {
+    background-color: var(--bg-panel);
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-heading);
+    letter-spacing: -0.01em;
+}
+
+.workspace {
+    flex: 1;
+    display: flex;
+    padding: 24px 32px;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+    /* Prevents flex blowout */
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-panel);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-subtle);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.panel-header {
+    padding: 16px 24px;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+           5. GRID & CARDS
+           ========================================== */
+#preview-grid {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Fixes horizontal scroll bug */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+    align-content: start;
+    width: 100%;
+}
+
+.img-card {
+    background: var(--bg-panel);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: grab;
+    transition: transform var(--transition-snappy), box-shadow var(--transition-snappy);
+}
+
+.img-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-4px);
+}
+
+.img-card:active {
+    cursor: grabbing;
+}
+
+.sortable-ghost {
+    opacity: 0.3;
+}
+
+.img-viewport {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--bg-body);
+}
+
+.img-viewport img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.card-actions button {
+    flex: 1;
+}
+
+/* Dynamic Drop Zone */
+.drop-zone {
+    border: 2px dashed var(--border-focus);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: var(--bg-body);
+    transition: all var(--transition-snappy);
+}
+
+.drop-zone:hover {
+    border-color: var(--text-main);
+    background: var(--border-color);
+    color: var(--text-heading);
+}
+
+/* When empty, dropzone spans full width */
+.drop-zone.empty-state {
+    grid-column: 1 / -1;
+    min-height: 300px;
+}
+
+/* When populated, dropzone acts as an "Add Card" */
+.drop-zone.card-state {
+    min-height: 100%;
+    aspect-ratio: 1;
+}
+
+/* ==========================================
+           6. MODAL SYSTEM
+           ========================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity var(--transition-snappy);
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--bg-panel);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 420px;
+    box-shadow: var(--shadow-modal);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(20px);
+    transition: transform var(--transition-snappy);
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    color: var(--text-heading);
+}
+
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-actions {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    background: var(--bg-body);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.form-group select,
+.form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius-sm);
+    color: var(--text-heading);
+    outline: none;
+    transition: border-color var(--transition-snappy);
+    background: var(--bg-panel);
+    font-family: inherit;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    border-color: var(--text-heading);
+}
+
+/* ==========================================
+           7. FOOTER
+           ========================================== */
+.site-footer {
+    background-color: var(--bg-panel);
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+    line-height: 1.6;
+}
+
+.site-footer a {
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.site-footer a:hover {
+    color: var(--btn-primary-bg);
+    text-decoration: underline;
+}
+
+/* ==========================================
+           8. RESPONSIVE DESIGN
+           ========================================== */
+@media (max-width: 768px) {
+    header {
+        padding: 16px 20px;
+    }
+
+    .workspace {
+        padding: 16px;
+    }
+
+    #preview-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        padding: 16px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hide-mobile {
+        display: none;
+    }
+}
+
+/* Spinner Animation */
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    width: 16px;
+    height: 16px;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

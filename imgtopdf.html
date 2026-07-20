@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Img2PDF • Minimalist Converter</title>
+    <link rel="stylesheet" href="./css/imgtopdf.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+    
+
+</head>
+<body>
+
+<header class="no-print">
+    <h1>Img2PDF</h1>
+    <div style="display: flex; gap: 12px;">
+        <button class="btn-secondary" onclick="App.triggerUpload()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span class="hide-mobile">Add Images</span>
+        </button>
+        <button class="btn-primary" onclick="App.openModal()">
+            Export PDF
+        </button>
+    </div>
+</header>
+
+<main class="workspace no-print">
+    <div class="panel">
+        <div class="panel-header">
+            <span>Image Queue</span>
+            <span id="file-count" style="font-weight: 500;">0 Files</span>
+        </div>
+        
+        <input type="file" id="file-input" hidden multiple accept="image/jpeg, image/png, image/webp">
+        
+        <div id="preview-grid">
+            </div>
+    </div>
+</main>
+
+<footer class="site-footer no-print"> 
+    Made with &#x2764;&#xfe0f; by <a href="https://www.linkedin.com/in/muhammad-aadam-iqbal/" target="_blank">Aadam Iqbal</a> <br/>
+    Copyright &copy; 2026
+</footer>
+
+<div class="modal-overlay no-print" id="settings-modal" onclick="App.handleModalOverlayClick(event)">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Document Settings</h2>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Page Size</label>
+                <select id="pdf-format">
+                    <option value="a4">A4 (Standard)</option>
+                    <option value="a5">A5 (Small)</option>
+                    <option value="letter">Letter (US)</option>
+                    <option value="legal">Legal (US)</option>
+                    <option value="tabloid">Tabloid</option>
+                    <option value="a3">A3 (Large)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Page Orientation</label>
+                <select id="pdf-orientation">
+                    <option value="auto">Auto (Best Fit)</option>
+                    <option value="p">Portrait</option>
+                    <option value="l">Landscape</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Image Quality</label>
+                <select id="pdf-quality">
+                    <option value="1.0">Maximum (Lossless)</option>
+                    <option value="0.85" selected>Balanced (Recommended)</option>
+                    <option value="0.5">Draft (Smallest File)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Page Margin (mm)</label>
+                <input type="number" id="pdf-margin" value="10" min="0" max="100">
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="App.closeModal()">Cancel</button>
+            <button class="btn-primary" id="btn-generate" onclick="App.generatePDF()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="./js/pdf-engine.js" defer></script>
+
+</body>
+</html>

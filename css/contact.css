@@ -1,0 +1,256 @@
+/* ==========================================
+           1. DESIGN SYSTEM & THEME
+           ========================================== */
+:root {
+    --bg-body: #f8f9fa;
+    --bg-panel: #ffffff;
+    --text-main: #334155;
+    --text-heading: #0f172a;
+    --text-muted: #64748b;
+
+    --border-color: #e2e8f0;
+    --border-focus: #cbd5e1;
+
+    --btn-primary-bg: #0f172a;
+    --btn-primary-text: #ffffff;
+    --btn-primary-hover: #334155;
+    --btn-secondary-bg: transparent;
+    --btn-secondary-text: #475569;
+    --btn-secondary-hover: #f1f5f9;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --transition-snappy: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================
+           2. TYPOGRAPHY & BUTTONS
+           ========================================== */
+.btn {
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--transition-snappy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    padding: 12px 24px;
+    width: 100%;
+    font-size: 15px;
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid transparent;
+    padding: 8px 16px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--btn-secondary-hover);
+    border-color: var(--border-color);
+    color: var(--text-heading);
+}
+
+/* ==========================================
+           3. LAYOUT COMPONENTS
+           ========================================== */
+header {
+    background-color: var(--bg-panel);
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-heading);
+    letter-spacing: -0.01em;
+}
+
+.header-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.workspace {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 32px;
+}
+
+.contact-card {
+    background: var(--bg-panel);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.contact-card h2 {
+    font-size: 24px;
+    color: var(--text-heading);
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+/* ==========================================
+           4. FORM STYLES
+           ========================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius-md);
+    color: var(--text-heading);
+    outline: none;
+    transition: border-color var(--transition-snappy);
+    background: var(--bg-panel);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--text-heading);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ==========================================
+           5. FOOTER
+           ========================================== */
+.site-footer {
+    background-color: var(--bg-panel);
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.site-footer a {
+    color: var(--text-main);
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.site-footer a:hover {
+    color: var(--btn-primary-bg);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-nav {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 8px;
+    }
+
+    .workspace {
+        padding: 24px 16px;
+    }
+
+    .contact-card {
+        padding: 32px 24px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
